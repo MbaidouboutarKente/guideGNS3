@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNS3 pour les Nuls - Guide Complet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a2530);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover {
+            background-color: #f8f9fa;
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary);
+            display: inline-block;
+        }
+
+        h3 {
+            color: var(--dark);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        /* Steps */
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .step-number {
+            background-color: var(--secondary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        /* Images */
+        .image-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+        }
+
+        /* Alert/Note boxes */
+        .note {
+            background-color: #e8f4fc;
+            border-left: 5px solid var(--secondary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning {
+            background-color: #fdf2e9;
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .success {
+            background-color: #eafaf1;
+            border-left: 5px solid var(--success);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Download link */
+        .download-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            text-align: center;
+            padding: 2.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .download-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .download-btn i {
+            margin-right: 10px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 1.5rem;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav a {
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-network-wired"></i>
+            </div>
+            <h1>GNS3 pour les Nuls</h1>
+            <p>Le guide ultime pour débuter avec GNS3, de l'installation à la création de votre premier réseau</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#introduction"><i class="fas fa-home"></i> Introduction</a></li>
+                <li><a href="#installation"><i class="fas fa-download"></i> Installation</a></li>
+                <li><a href="#images"><i class="fas fa-file-download"></i> Images ISO</a></li>
+                <li><a href="#premiere-topologie"><i class="fas fa-project-diagram"></i> Première Topologie</a></li>
+                <li><a href="#astuces"><i class="fas fa-lightbulb"></i> Astuces</a></li>
+                <li><a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Introduction -->
+        <section id="introduction">
+            <h2><i class="fas fa-info-circle"></i> Qu'est-ce que GNS3 ?</h2>
+            <p>GNS3 est un logiciel puissant qui vous permet de simuler des réseaux informatiques complexes sans avoir besoin de matériel physique coûteux. C'est l'outil parfait pour :</p>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Apprendre le réseautage</h3>
+                    <p>Idéal pour préparer les certifications Cisco (CCNA, CCNP), Juniper, et autres.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Tester des configurations</h3>
+                    <p>Expérimentez avec différentes configurations réseau sans risquer de casser un réseau réel.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Prototyper des architectures</h3>
+                    <p>Concevez et testez des architectures réseau complexes avant de les déployer en production.</p>
+                </div>
+            </div>
+            
+            <div class="note">
+                <p><strong>Note importante :</strong> GNS3 ne simule pas, il émule. Cela signifie qu'il fait tourner de VRAIS systèmes d'exploitation réseau (comme Cisco IOS) dans un environnement virtuel. C'est ce qui le rend si réaliste !</p>
+            </div>
+        </section>
+
+        <!-- Installation -->
+        <section id="installation">
+            <h2><i class="fas fa-download"></i> Installation de GNS3 - Pas à Pas</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Télécharger GNS3</h3>
+                    <p>Rendez-vous sur le site officiel de <a href="https://www.gns3.com/software" target="_blank">GNS3</a> et téléchargez la version correspondant à votre système d'exploitation (Windows, Mac ou Linux).</p>
+                    <p>Choisissez la version "All-in-one" pour une installation simplifiée.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Installer GNS3</h3>
+                    <p>Lancez l'installateur et suivez les étapes. Laissez les options par défaut si vous n'êtes pas sûr.</p>
+                    <p>Sur Windows, vous devrez également installer <strong>WinPcap</strong> et <strong>Wireshark</strong> (proposés pendant l'installation).</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Installer la GNS3 VM (Recommandé)</h3>
+                    <p>Pour de meilleures performances, il est fortement recommandé d'utiliser la GNS3 VM :</p>
+                    <ol>
+                        <li>Téléchargez la GNS3 VM depuis le site GNS3</li>
+                        <li>Importez-la dans VMware Workstation Player (gratuit) ou VirtualBox (gratuit)</li>
+                        <li>Lancez la VM et notez l'adresse IP affichée</li>
+                        <li>Dans GNS3, allez dans Edit > Preferences > GNS3 VM et configurez l'adresse IP</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="warning">
+                <p><strong>Attention :</strong> Assurez-vous que la virtualisation est activée dans le BIOS de votre ordinateur. Sinon, GNS3 fonctionnera très lentement.</p>
+            </div>
+        </section>
+
+        <!-- Images ISO -->
+        <section id="images">
+            <h2><i class="fas fa-file-download"></i> Où trouver les images ISO ?</h2>
+            <p>GNS3 a besoin d'images de systèmes d'exploitation réseau pour fonctionner. Voici comment les obtenir :</p>
+            
+            <div class="download-section">
+                <h3><i class="fas fa-link"></i> Ressource Officieuse d'Images Cisco</h3>
+                <p>Une collection d'images Cisco pour GNS3 et EVE-NG est disponible sur GitHub :</p>
+                <a href="https://github.com/hegdepavankumar/Cisco-Images-for-GNS3-and-EVE-NG/blob/main/README.md" class="download-btn" target="_blank">
+                    <i class="fab fa-github"></i> Accéder aux Images Cisco
+                </a>
+                <p class="note" style="margin-top: 1rem; text-align: left;">
+                    <strong>Note légale :</strong> Ces images sont destinées à un usage éducatif et pour la préparation aux certifications. Vous devez disposer des licences appropriées pour utiliser les logiciels Cisco en production.
+                </p>
+            </div>
+            
+            <h3>Comment importer une image dans GNS3 :</h3>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Télécharger l'image</h3>
+                    <p>Téléchargez l'image souhaitée (par exemple, Cisco IOS, ASA, etc.) depuis la ressource ci-dessus.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Ajouter l'appliance dans GNS3</h3>
+                    <p>Dans GNS3, allez dans File > New template. Suivez l'assistant en sélectionnant "Install an appliance from the GNS3 server" ou "Install an appliance from a downloaded file".</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Pointer vers l'image</h3>
+                    <p>Quand l'assistant vous demande le chemin de l'image, naviguez jusqu'au fichier que vous avez téléchargé.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Configurer l'appliance</h3>
+                    <p>Suivez les étapes restantes (nom, mémoire, etc.) et terminez l'installation. Votre nouvel appareil apparaîtra dans la barre d'outils !</p>
+                </div>
+            </div>
+            
+            <h3>Images alternatives gratuites :</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Appareil</th>
+                        <th>Type</th>
+                        <th>Où le trouver</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>VyOS</td>
+                        <td>Routeur</td>
+                        <td>Disponible directement dans le marketplace GNS3</td>
+                    </tr>
+                    <tr>
+                        <td>MikroTik CHR</td>
+                        <td>Routeur</td>
+                        <td>Site web de MikroTik (version gratuite limitée)</td>
+                    </tr>
+                    <tr>
+                        <td>Linux</td>
+                        <td>Hôte</td>
+                        <td>Utilisez une VM Ubuntu/Debian</td>
+                    </tr>
+                    <tr>
+                        <td>ASAv</td>
+                        <td>Pare-feu</td>
+                        <td>Nécessite un compte Cisco (CSR)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Première Topologie -->
+        <section id="premiere-topologie">
+            <h2><i class="fas fa-project-diagram"></i> Créer votre Première Topologie</h2>
+            <p>Maintenant que tout est installé, créons un petit réseau simple :</p>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Ajouter des équipements</h3>
+                    <p>Dans la barre d'outils de gauche, faites glisser 2 routeurs et 1 commutateur (switch) sur l'espace de travail.</p>
+                    <div class="image-container">
+                        <img src="https://via.placeholder.com/800x400/3498db/ffffff?text=Glisser+des+appareils+dans+GNS3" alt="Glisser des appareils dans GNS3">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Connecter les équipements</h3>
+                    <p>Cliquez sur l'icône de connexion (prise électrique) dans la barre d'outils, puis cliquez sur un équipement et choisissez un port, puis cliquez sur l'autre équipement et choisissez son port.</p>
+                    <p>Connectez chaque routeur au commutateur.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Démarrer les appareils</h3>
+                    <p>Cliquez sur le bouton "Start" (triangle vert) dans la barre d'outils supérieure. Tous les appareils devraient démarrer.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Configurer les routeurs</h3>
+                    <p>Double-cliquez sur un routeur pour ouvrir sa console. Vous verrez un terminal comme si vous étiez connecté en console à un vrai routeur Cisco.</p>
+                    <p>Essayez ces commandes de base :</p>
+                    <pre style="background-color: #2c3e50; color: white; padding: 1rem; border-radius: 5px; overflow-x: auto;">
+Router> enable
+Router# configure terminal
+Router(config)# hostname R1
+R1(config)# interface gigabitEthernet 0/0
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit</pre>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Tester la connectivité</h3>
+                    <p>Configurez le deuxième routeur avec l'adresse IP 192.168.1.2/24 sur la même interface, puis testez la connexion :</p>
+                    <pre style="background-color: #2c3e50; color: white; padding: 1rem; border-radius: 5px; overflow-x: auto;">
+R1# ping 192.168.1.2</pre>
+                    <p>Si tout est bien configuré, vous devriez voir des réponses réussies !</p>
+                </div>
+            </div>
+            
+            <div class="success">
+                <p><strong>Félicitations !</strong> Vous venez de créer et configurer votre premier réseau dans GNS3. Vous pouvez maintenant sauvegarder votre projet via File > Save project.</p>
+            </div>
+        </section>
+
+        <!-- Astuces -->
+        <section id="astuces">
+            <h2><i class="fas fa-lightbulb"></i> Astuces pour Débutants</h2>
+            
+            <div class="step">
+                <div class="step-number"><i class="fas fa-save"></i></div>
+                <div class="step-content">
+                    <h3>Sauvegardez souvent</h3>
+                    <p>GNS3 peut parfois planter, surtout avec des topologies complexes. Sauvegardez votre projet régulièrement.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number"><i class="fas fa-memory"></i></div>
+                <div class="step-content">
+                    <h3>Gérez la mémoire</h3>
+                    <p>Les images IOS consomment beaucoup de RAM. Si votre PC est lent, réduisez la mémoire allouée à chaque appareil dans ses paramètres.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number"><i class="fas fa-cloud-download-alt"></i></div>
+                <div class="step-content">
+                    <h3>Utilisez le marketplace GNS3</h3>
+                    <p>Beaucoup d'appliances pré-configurées sont disponibles via le marketplace intégré à GNS3. C'est plus simple que d'importer manuellement des images.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number"><i class="fas fa-external-link-alt"></i></div>
+                <div class="step-content">
+                    <h3>Connectez-vous à Internet</h3>
+                    <p>Vous pouvez connecter votre lab GNS3 à Internet en utilisant un cloud node et en le connectant à votre carte réseau physique.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number"><i class="fas fa-users"></i></div>
+                <div class="step-content">
+                    <h3>Rejoignez la communauté</h3>
+                    <p>Le forum GNS3 et les subreddits dédiés sont remplis de personnes prêtes à vous aider. N'hésitez pas à poser des questions !</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <h2><i class="fas fa-question-circle"></i> Questions Fréquentes (FAQ)</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleAnswer(this)">
+                    GNS3 est-il gratuit ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Oui, GNS3 est entièrement gratuit et open-source. Il existe une version entreprise payante avec des fonctionnalités supplémentaires, mais la version communautaire est amplement suffisante pour l'apprentissage.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleAnswer(this)">
+                    Mon PC a 8GB de RAM, est-ce suffisant ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>8GB est le minimum pour faire tourner GNS3 avec 1-2 routeurs simples. Pour des topologies plus complexes, 16GB ou plus est recommandé. L'utilisation de la GNS3 VM améliore aussi les performances.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleAnswer(this)">
+                    Où puis-je trouver des labs pour m'entraîner ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>De nombreux sites proposent des labs gratuits :</p>
+                    <ul>
+                        <li>Le site officiel GNS3 a une section "Labs"</li>
+                        <li>GitHub regorge de projets GNS3 partagés</li>
+                        <li>Les sites de préparation aux certifications (NetworkLessons, David Bombal, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleAnswer(this)">
+                    GNS3 ou Packet Tracer, lequel choisir ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Packet Tracer</strong> est idéal pour les vrais débutants (CCNA débutant) : plus simple, moins gourmand, mais limité.<br>
+                    <strong>GNS3</strong> est pour ceux qui veulent aller plus loin : plus réaliste, plus puissant, mais plus complexe à mettre en place.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleAnswer(this)">
+                    Pourquoi mes appareils ne démarrent pas ?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Plusieurs raisons possibles :</p>
+                    <ol>
+                        <li>La virtualisation n'est pas activée dans le BIOS</li>
+                        <li>Pas assez de mémoire RAM disponible</li>
+                        <li>L'image IOS est corrompue ou incompatible</li>
+                        <li>Le serveur GNS3 n'est pas démarré</li>
+                    </ol>
+                    <p>Vérifiez les logs dans View > Console pour identifier l'erreur précise.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Guide GNS3 pour les Nuls - Créé avec ❤️ pour la communauté réseau</p>
+            <p>Ce site est à but éducatif uniquement. GNS3 est une marque déposée de ses propriétaires respectifs.</p>
+            <p>Dernière mise à jour : Juin 2023</p>
+            <p>Besoin d'aide supplémentaire ? Consultez la <a href="https://docs.gns3.com/" target="_blank">documentation officielle de GNS3</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ toggle function
+        function toggleAnswer(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            if (answer.style.display === 'block') {
+                answer.style.display = 'none';
+                icon.className = 'fas fa-chevron-down';
+            } else {
+                answer.style.display = 'block';
+                icon.className = 'fas fa-chevron-up';
+            }
+        }
+        
+        // Open first FAQ by default
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstFAQ = document.querySelector('.faq-question');
+            if (firstFAQ) {
+                toggleAnswer(firstFAQ);
+            }
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+        
+        // Highlight current section in nav
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
